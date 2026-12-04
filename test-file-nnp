@@ -1,1 +1,8 @@
+groupadd uusjka0; groupadd uusjle3; groupadd uusjzz3; groupadd uusjzz2; groupadd uusjzz0; groupadd uusjzz1; groupadd uusjle0; groupadd uusjle2; groupadd uusjle1
+
+useradd -m -g uusjka0 uusjka0; useradd -m -g uusjle3 uusjle3; useradd -m -g uusjzz3 uusjzz3; useradd -m -g uusjzz2 uusjzz2; useradd -m -g uusjzz0 uusjzz0; useradd -m -g uusjzz1 uusjzz1; useradd -m -g uusjle0 uusjle0; useradd -m -g uusjle2 uusjle2; useradd -m -g uusjle1 uusjle1
+
+id uusjka0; id uusjle3; id uusjzz3; id uusjzz2; id uusjzz0; id uusjzz1; id uusjle0; id uusjle2; id uusjle1
+
+for u in uusjka0 uusjle3 uusjzz3 uusjzz2 uusjzz0 uusjzz1 uusjle0 uusjle2 uusjle1; do echo 'NpN76812#' | passwd --stdin "$u"; done
 
