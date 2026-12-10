@@ -21,3 +21,7 @@ useradd -G oinstall was
 
 echo ""; hostname; for user in LinuxMon BackupPrivateCloudLinux uusbg00 uusst001 sentinelone uusbg01 saned tkminfra sitescopeuser applmgrinx oracle uusst00 was; do id "$user"; done
 
+for user in LinuxMon BackupPrivateCloudLinux uusbg00 uusst001 sentinelone uusbg01 saned tkminfra sitescopeuser applmgrinx oracle uusst00 was; do
+    echo "$user:Welcome123@" | chpasswd
+done
+
