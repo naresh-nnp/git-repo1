@@ -1,0 +1,458 @@
+Re: Production TWS VMs
+Suman 
+
+Naresh Polina;Prashanth Bypadi Ramachar <prkramac@kyndryl.com>
+CAUTION: This email originated from outside of the organization. Do not click links or open attachments unless you recognize the sender and know the content is safe. Please report suspicious email to it_helpdesk@toyota-kirloskar.co.in as an attachment.
+
+Hi @Kumaraswamy Reddy San,
+
+I have validated the /opt/TWS filesystem configuration on both TWS servers, SBNNCONTWSP1 and SBNNCONTWSP2.
+As per  requirement, /opt/TWS should be configured on shared storage in an active-passive cluster setup. The filesystem must be mounted only on the active node at any given time. During failover, the cluster should mount it on the standby node.
+
+Node1 : PV UUID: dkUl0Z-Qquo-wNwy-DzPs-Q5tR-X8RI-rrQeAG
+XFS UUID: c749cc5c-bc25-437d-9407-1dba1e2ff40d
+
+Node2 : PV UUID: oovqqM-Nmwe-qTKj-Xa61-XkFB-awAL-WAV7Ne
+XFS UUID: 918be136-074b-4348-886a-054829ae5b16
+
+However, our validation identified the following:
+/opt/TWS is currently mounted on both servers.
+Both servers have separate /dev/sdb disks of 130 GB.
+The LVM Physical Volume UUIDs are different on both nodes.
+The XFS filesystem UUIDs are also different.
+This indicates that separate storage volumes may have been configured instead of a common shared storage LUN.
+Request you to please:
+Verify the storage LUN mapping and WWID on both servers with the VMware/Storage team.
+Ensure that the same shared storage is presented to both nodes.
+Configure /opt/TWS as an active-passive shared filesystem.
+Ensure that the filesystem is mounted only on the active node and is managed by the cluster during failover.
+Confirm that the existing TWS data is preserved during the correction.
+
+Regards
+Suman P
+
+From: Suman Pachava <Suman.Pachava@kyndryl.com>
+Sent: Thursday, December 24, 2026 11:17 AM
+To: Kumaraswamy Reddy <kyn_kumaraswamy@toyota-kirloskar.co.in>; Deepak Pranesh <kyn_deepak@toyota-kirloskar.co.in>; Venkat G <kyn_venkatg@toyota-kirloskar.co.in>; Suraj Petkar <Suraj.petkar@kyndryl.com>
+Cc: Phanikumar S <ibm_phani@toyota-kirloskar.co.in>; Moses Thumado A <kyn_mosesthumado@toyota-kirloskar.co.in>; Naresh Polina <kyn_nareshpolina@toyota-kirloskar.co.in>
+Subject: Re: Production TWS VMs
+
+Hi @Kumaraswamy Reddy San,
+
+The below requirement is wrong and /opt/TWS is Shared storage disk and not local disk .It's visitable always in active node not for both servers .
+
+Regards
+Suman P
+From: Kumaraswamy Reddy <kyn_kumaraswamy@toyota-kirloskar.co.in>
+Sent: Thursday, December 24, 2026 9:31 AM
+To: Deepak Pranesh <kyn_deepak@toyota-kirloskar.co.in>; Suman Pachava <Suman.Pachava@kyndryl.com>; Venkat G <kyn_venkatg@toyota-kirloskar.co.in>; Suraj Petkar <Suraj.petkar@kyndryl.com>
+Cc: Phanikumar S <ibm_phani@toyota-kirloskar.co.in>; Moses Thumado A <kyn_mosesthumado@toyota-kirloskar.co.in>; Naresh Polina <kyn_nareshpolina@toyota-kirloskar.co.in>
+Subject: [EXTERNAL] Re: Production TWS VMs
+
+Protected
+
+Hi @Deepak Pranesh san,
+
+I have validated the New connect both the TWS servers, mentioned mount point (/home/TKM/KB) was not there.
+No free space available to create the mount point.
+
+SBNNCONTWSP1
+192.168.246.238
+SBNNCONTWSP2
+192.168.246.243
+
+
+
+
+
+@Suman Pachava san, Kindly validate all the servers and let us know if any other mountpoints to be created. So that we will raise one request. 
+
+Also  Please share us the mountpoint size
+
+Hostname
+IP
+Mountpoint
+ Size
+SBNNCONTWSP1
+192.168.246.238
+/home/TKM/KB
+ 
+SBNNCONTWSP2
+192.168.246.243
+/home/TKM/KB
+ 
+
+
+Thanks & Regards,
+Kumaraswamy Reddy Yanamala
+Kyndryl Solutions Pvt ltd
+Mob:7780662585
+From: Deepak Pranesh <kyn_deepak@toyota-kirloskar.co.in>
+Sent: 24 December 2026 09:08
+To: Suman Pachava <Suman.Pacha
+Subject: Re: Production TWS VMs
+ 
+Protected
+
+HI @Kumaraswamy Reddy san,
+
+As we discussed, the request I received from Moses san with the required mount points and request was sent to NxtGen.
+Please login to the VM and validate for /home/TKM/KB
+If any free space, check if you can create the file system
+
+@Suman Pachava san, what should be the FS size for - /home/TKM/KB
+
+
+
+Thanks & Regards
+Deepak Pranesh
+
+From: Suman Pachava <Suman.Pachava@kyndryl.com>
+Sent: 24 December 2026 08:34
+To: Deepak 
+Subject: Re: Production TWS VMs
+ 
+CAUTION: This email originated from outside of the organization. Do not click links or open attachments unless you recognize the sender and know the content is safe. Please report suspicious email to it_helpdesk@toyota-kirloskar.co.in as an attachment.
+
+Hi @Deepak Pranesh San,
+
+The new Connect missed the /home/TKM/KB filesystem. Please revalidate and confirm.
+
+
+
+Rgerds
+Suman P
+From: Deepak Pranesh <kyn_deepak@toyota-kirloskar.co.in>
+Sent: Wednesday, December 23, 2026 2:17 PM
+To: Suman Pacha
+Subject: [EXTERNAL] Production TWS VMs
+ 
+Protected
+
+HI @Suman Pachava san @Venkat G san,
+
+Below are the new Production TWS Vms which are created.
+Please access it once ADM Ids are onboarded into cyberark for MW activities.
+
+@Kumaraswamy Reddy san,
+Please create the ADM Id on these Vms for yourself, Moses, Naresh, Venkat, Suman and Phani.
+Onboard it to cyberark.
+Post that please handover it to Suman san & Venkat san.
+
+I will share you the credentials 1 to 1
+
+
+SBNSCPTWSP1
+192.168.223.136
+255.255.255.0
+192.168.223.254
+242
+192.168.223.138
+ 
+PRODUCTION
+RSCP TWS
+SBNSCPTWSP2
+192.168.223.137
+255.255.255.0
+192.168.223.254
+242
+ 
+PRODUCTION
+RSCP TWS
+SBNRSYTWSP1
+192.168.223.139
+255.255.255.0
+192.168.223.254
+242
+192.168.223.141
+ 
+PRODUCTION
+R-Systems TWS
+SBNRSYTWSP2
+192.168.223.140
+255.255.255.0
+192.168.223.254
+242
+ 
+PRODUCTION
+R-Systems TWS
+SBNNCONTWSP1
+192.168.246.238
+255.255.255.0
+192.168.246.254
+246
+192.168.246.247
+ 
+PRODUCTION
+New Connect TWS
+SBNNCONTWSP2
+192.168.246.243
+255.255.255.0
+192.168.246.254
+246
+ 
+PRODUCTION
+New Connect TWS
+SBNSALTWSP1
+192.168.223.142
+255.255.255.0
+192.168.223.254
+242
+192.168.223.144
+ 
+PRODUCTION
+SAL / TIES TWS
+SBNSALTWSP2
+192.168.223.143
+255.255.255.0
+192.168.223.254
+242
+ 
+PRODUCTION
+SAL / TIES TWS
+
+
+@Kumaraswamy Reddy san, please validate the mount points on these machines which are created.
+These mountpoint details were given by Moses san.
+ 
+
+R-System
+
+ 
+
+RSCP
+
+ 
+
+Mounted on
+
+Size
+
+ 
+
+Mounted on
+
+Size
+
+ 
+
+/
+
+100G
+
+ 
+
+/
+
+100G
+
+ 
+
+/boot
+
+1014M
+
+ 
+
+/boot
+
+1014M
+
+ 
+
+/dev
+
+16G
+
+ 
+
+/dev
+
+16G
+
+ 
+
+/home
+
+40G
+
+ 
+
+/home
+
+40G
+
+ 
+
+/home/TMAP/ST
+
+20G
+
+ 
+
+/home/TMAP/ST
+
+6G
+
+ 
+
+/home/TMAP/BF
+
+100G
+
+ 
+
+/home/TMAP/BG9
+
+220G
+
+ 
+
+/home/TMAP/AA
+
+50G
+
+ 
+
+/opt/TWS
+
+120G
+
+ 
+
+/home/TMAP/BB
+
+52G
+
+ 
+
+ 
+
+/opt/TWS
+
+120G
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+New Connect
+
+ 
+
+SalTies
+
+ 
+
+ 
+
+Mounted on
+
+Size
+
+ 
+
+Mounted on
+
+Size
+
+ 
+
+ 
+
+/
+
+100G
+
+ 
+
+/
+
+100G
+
+ 
+
+ 
+
+/boot
+
+1014M
+
+ 
+
+/boot
+
+1014M
+
+ 
+
+ 
+
+/dev
+
+16G
+
+ 
+
+/dev
+
+16G
+
+ 
+
+ 
+
+/home
+
+40G
+
+ 
+
+/home
+
+40G
+
+ 
+
+ 
+
+/opt/shared
+
+10G
+
+ 
+
+/u01
+
+125G
+
+ 
+
+ 
+
+/opt/TWS
+
+120G
+
+ 
+
+/opt/TWS
+
+120G
+
+ 
+
+ 
+
+ 
+
+
+
+Thanks & Regards
+Deepak 
