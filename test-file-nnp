@@ -1,21 +1,32 @@
-[root@SBBSATTWS4 ~]# df -h /opt/oracle/RMANCAT
-Filesystem            Size  Used Avail Use% Mounted on
-/dev/mapper/rhel-opt   60G  7.3G   53G  13% /opt
-[root@SBBSATTWS4 ~]#
-[root@SBBSATTWS4 ~]# df -h /opt/oracle/SALT/datafile/System
-Filesystem            Size  Used Avail Use% Mounted on
-/dev/mapper/rhel-opt   60G  7.3G   53G  13% /opt
-[root@SBBSATTWS4 ~]#
-[root@SBBSATTWS4 ~]# df -h /opt/oracle/backup
-Filesystem            Size  Used Avail Use% Mounted on
-/dev/mapper/rhel-opt   60G  7.3G   53G  13% /opt
-[root@SBBSATTWS4 ~]#
-[root@SBBSATTWS4 ~]# df -h /op/app/oracle
-Filesystem             Size  Used Avail Use% Mounted on
-/dev/mapper/rhel-root  150G  1.2G  149G   1% /
-[root@SBBSATTWS4 ~]#
-[root@SBBSATTWS4 ~]# df -h /opt/oracle/SALT/ctl2
-Filesystem            Size  Used Avail Use% Mounted on
-/dev/mapper/rhel-opt   60G  7.3G   53G  13% /opt
-[root@SBBSATTWS4 ~]#
+Steps to setup Rsync from source to Destination servers
+Install Rsync on both the servers (old and new)
+ 
+# dnf install rsync -y
+ 
+Setting up password less SSH is recommended
+On the new server create ssh key
+ 
+# ssh-keygen -t ed25519
+ 
+# ssh-copy-id root@<old server ip>  
+if no root access, use adm account and switch
+ 
+Do dry run to check if it paths and directories are right
+ 
+# rsync -aAXvzn --stats user@<old server ip>:/path/to data/ /path/to/destination/
+-n flag is for the dry run
+ 
+The / at the end of the source and destination copies the contents inside that folder. if not used it copies the folder itself.
+ 
+# rsync -aAXvzP --stats user@<old server ip>:/path/to data/ /path/to/destination/
 
+
+ 
+ 
+Post copy to verify the files
+
+# find /path/to destination/ | wc -l
+
+# du -sh /path/to/destination
+ 
+Confirm the Directories and files permissions
