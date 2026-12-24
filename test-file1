@@ -1,3 +1,19 @@
 #This is test file created in VScode
 ## --- chnage has been made now ---
 
+[root@SBBSATTWS4 ~]#
+[root@SBBSATTWS4 ~]# ls -ld /opt/
+drwxr-xr-x. 11 root root 226 Dec 24 04:38 /opt/
+[root@SBBSATTWS4 ~]#
+[root@SBBSATTWS4 ~]# ls -ld /opt/oracle/
+drwxr-xr-x. 3 root root 18 Dec 24 11:12 /opt/oracle/
+[root@SBBSATTWS4 ~]#
+[root@SBBSATTWS4 ~]# df -hT /opt
+Filesystem           Type  Size  Used Avail Use% Mounted on
+/dev/mapper/rhel-opt xfs    60G  7.3G   53G  13% /opt
+[root@SBBSATTWS4 ~]#
+[root@SBBSATTWS4 ~]# findmnt -T /opt
+TARGET SOURCE               FSTYPE OPTIONS
+/opt   /dev/mapper/rhel-opt xfs    rw,relatime,seclabel,attr2,inode64,logbufs=8,logbsize=32k,noquota
+[root@SBBSATTWS4 ~]#
+
